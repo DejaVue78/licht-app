@@ -116,6 +116,7 @@
 "use strict";
 // ---------- Einstellungen (pro Gerät im Browser gespeichert) ----------
 const SPEICHER = "led-app-v1";
+const STANDARD_WORKER = "https://led-app.aras78-ta.workers.dev";
 function ladeEinst(){ try{ return JSON.parse(localStorage.getItem(SPEICHER)) || {}; }catch{ return {}; } }
 function speichereEinst(e){ localStorage.setItem(SPEICHER, JSON.stringify(e)); }
 
@@ -185,7 +186,11 @@ async function laden(still){
     fehler = fehlerQuellen.length > 0;
     G = G.filter(g => !g.id.endsWith(":fehler"));
   }catch(e){
-    meldung = e.message === "Kein gültiger App-Schlüssel" ? "App-Schlüssel ungültig, bitte neu einrichten" : "Keine Verbindung: " + e.message;
+    if (e.message === "Kein gültiger App-Schlüssel"){
+      // Schlüssel gesperrt oder falsch: zurück zur Einrichtung
+      const { schluessel, ...rest } = ladeEinst(); speichereEinst(rest); einrichtung(); return;
+    }
+    meldung = "Keine Verbindung: " + e.message;
     fehler = true;
   }
   zeichne();
@@ -248,17 +253,39 @@ async function pruefen(){
 }
 
 // ---------- Anzeige ----------
+// Nimmt den ganzen Einrichtungs-Link oder nur den Schlüssel, prüft ihn beim Vermittler und speichert erst dann.
+// Nötig, weil iOS einer Home-Bildschirm-App einen eigenen Speicher gibt und sie ohne den #-Teil des Links startet.
+async function einrichtungSpeichern(){
+  const feld = document.getElementById("s"), meld = document.querySelector("[data-einr-meldung]");
+  const roh = feld.value.trim();
+  let worker = STANDARD_WORKER, schluessel = roh;
+  const raute = roh.indexOf("#");
+  if (raute >= 0){
+    const p = new URLSearchParams(roh.slice(raute + 1));
+    schluessel = (p.get("k") || "").trim();
+    if (/^https:\/\/[a-z0-9.-]+$/i.test((p.get("w") || "").replace(/\/+$/, ""))) worker = p.get("w").replace(/\/+$/, "");
+  }
+  if (!/^[0-9a-f]{64}$/i.test(schluessel)){ meld.textContent = "Das ist kein gültiger Link oder Schlüssel."; return; }
+  meld.textContent = "prüft …";
+  try{
+    const r = await fetch(worker + "/geraete", { headers: { "X-App-Schluessel": schluessel }, cache: "no-store" });
+    if (r.status === 401){ meld.textContent = "Schlüssel wird nicht angenommen."; return; }
+    if (!r.ok){ meld.textContent = "Vermittler antwortet mit Fehler " + r.status + "."; return; }
+  }catch{ meld.textContent = "Keine Verbindung zum Vermittler."; return; }
+  speichereEinst({ ...ladeEinst(), worker, schluessel });
+  laden();
+}
+
 function einrichtung(){
   const e = ladeEinst();
   document.getElementById("app").innerHTML = `<div class="einr">
     <span class="k">Einrichtung</span>
     <h1>Licht, <em>eine</em> App.</h1>
-    <p>Einmalig eintragen. Am einfachsten öffnest du den Einrichtungs-Link, den du bekommen hast. Dann füllt sich das von selbst.</p>
-    <label class="k" for="w">Adresse des Vermittlers</label>
-    <input id="w" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://led-app.….workers.dev" value="${esc(e.worker||"")}">
-    <label class="k" for="s">App-Schlüssel</label>
-    <input id="s" autocapitalize="off" autocomplete="off" spellcheck="false" value="${esc(e.schluessel||"")}">
+    <p>Einmalig: Kopiere deinen Einrichtungs-Link (lange drücken, „Kopieren“) und füge ihn hier ein.</p>
+    <label class="k" for="s">Einrichtungs-Link oder App-Schlüssel</label>
+    <input id="s" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="https://dejavue78.github.io/licht-app/app/#w=…&amp;k=…">
     <button class="knopf" data-speichern>Speichern</button>
+    <p class="k" data-einr-meldung style="margin-top:16px;min-height:14px"></p>
   </div>`;
 }
 
@@ -319,11 +346,7 @@ function zeichne(){
 document.addEventListener("click", ev => {
   const t = ev.target.closest("[data-speichern],[data-sw],[data-pk],[data-k],[data-alle],[data-swg],[data-kelvin],[data-szene],[data-ring]");
   if (!t) return;
-  if ("speichern" in t.dataset){
-    const w = document.getElementById("w").value.trim().replace(/\/+$/,""), s = document.getElementById("s").value.trim();
-    if (!/^https?:\/\//.test(w) || s.length < 32){ alert("Adresse muss mit https:// beginnen, Schlüssel ist zu kurz."); return; }
-    speichereEinst({ ...ladeEinst(), worker: w, schluessel: s }); laden(); return;
-  }
+  if ("speichern" in t.dataset){ einrichtungSpeichern(); return; }
   if (t.dataset.sw){ ev.stopPropagation(); const g = get(t.dataset.sw); if (bedienbar(g)) befehl([g], { an: !g.an }); return; }
   if (t.dataset.pk){ ev.stopPropagation(); const id = t.dataset.pk; sel.has(id) && sel.size > 1 ? sel.delete(id) : sel.add(id); zeichne(); return; }
   if (t.dataset.k){ const g = get(t.dataset.k); if (bedienbar(g)){ sel = new Set([g.id]); zeichne(); } return; }
