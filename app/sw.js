@@ -1,6 +1,6 @@
 // Service Worker: hält die App-Hülle offline bereit. Gerätedaten kommen immer frisch vom Vermittler.
-const VERSION = "licht-1.0.0";
-const HUELLE = ["./", "index.html", "manifest.json", "icon.svg", "icon-180.png", "icon-512.png"];
+const VERSION = "licht-1.0.1";
+const HUELLE = ["./", "index.html", "manifest.json", "icon-32.png", "icon-180.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(HUELLE)).then(() => self.skipWaiting()));
