@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3F2EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Licht">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Licht</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3F2EE; --fl:#FFFFFF; --tx:#151515; --mu:#77756F; --li:#DEDCD5;
+    --ak:#E8590C; --rot:#C0392B; --aus:#B8B5AD;
+    --sans:"Archivo",system-ui,-apple-system,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace; --serif:"Instrument Serif",Georgia,serif;
+    color-scheme:light dark;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#111214; --fl:#1A1B1E; --tx:#ECEAE4; --mu:#8D8A83; --li:#2C2D31; --aus:#4A4A4E; --rot:#E06B5E}
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{background:var(--bg);color:var(--tx);font-family:var(--sans)}
+  body{min-height:100vh;padding:calc(env(safe-area-inset-top) + 18px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 28px) calc(env(safe-area-inset-left) + 16px)}
+  button{font:inherit;color:inherit}
+  .wrap{max-width:1000px;margin:0 auto}
+  .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+  .zahl{font-family:var(--mono);font-weight:300;font-variant-numeric:tabular-nums}
+
+  .tit{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+  .tit h1{font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+  .tit h1 em{font-family:var(--serif);font-style:italic;font-weight:400}
+  .tit .re{display:flex;align-items:center;gap:12px}
+  .knopf{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--li);background:var(--fl);padding:9px 12px;cursor:pointer;white-space:nowrap}
+  .status{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--mu);margin:-8px 0 14px;min-height:14px}
+  .status.fehler{color:var(--rot)}
+
+  .gitter{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .karte{background:var(--fl);border:1px solid var(--li);padding:14px;display:flex;flex-direction:column;gap:12px;cursor:pointer;user-select:none}
+  .karte.akt{border-color:var(--ak)}
+  .karte.offline{cursor:default;opacity:.6}
+  .kz{display:flex;align-items:center;gap:10px}
+  .kz b{font-weight:500;font-size:16px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pk{width:22px;height:22px;border:1px solid var(--tx);display:grid;place-items:center;font-size:12px;flex:none;background:transparent;color:var(--bg);cursor:pointer}
+  .pk.ja{background:var(--tx)}
+  .band{height:8px;border-radius:4px;transition:all .3s}
+  .unten{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .gross{font-size:38px;line-height:1}
+  .gross span{font-size:15px;color:var(--mu)}
+  .hinweis-z{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--mu);text-align:right}
+  .hinweis-z.warn{color:var(--ak)}
+
+  .sw{width:50px;height:30px;border-radius:15px;background:var(--aus);position:relative;cursor:pointer;flex:none;transition:background .2s;border:none}
+  .sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+  .sw.an{background:var(--ak)}
+  .sw.an::after{transform:translateX(20px)}
+  .sw.warte{opacity:.55}
+  .sw:disabled{cursor:default}
+
+  .detail{margin-top:14px;background:var(--fl);border:1px solid var(--li);padding:16px;display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-areas:"s r" "t t";gap:18px}
+  .saeule{grid-area:s;height:200px;border:1px solid var(--tx);position:relative;cursor:ns-resize;background:var(--bg);touch-action:none}
+  .saeule .fuell{position:absolute;left:0;right:0;bottom:0;transition:background .3s}
+  .saeule .wert{position:absolute;left:0;right:0;top:10px;text-align:center;font-size:22px;mix-blend-mode:difference;color:#fff;pointer-events:none}
+  .ring{grid-area:r;width:190px;height:190px;max-width:100%;aspect-ratio:1;margin:5px auto 0;border-radius:50%;background:conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red);position:relative;cursor:crosshair;touch-action:none}
+  .ring::after{content:"";position:absolute;inset:30px;border-radius:50%;background:var(--fl);pointer-events:none}
+  .ring .mitte{position:absolute;inset:44px;border-radius:50%;z-index:1;display:grid;place-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.08em;pointer-events:none}
+  .text{grid-area:t}
+  .detail.einfach{display:block}
+  .detail.einfach .gross-sw{margin-bottom:12px}
+  .text h2{font-size:22px;font-weight:500;letter-spacing:-.01em;margin:6px 0 14px}
+  .text h2 em{font-family:var(--serif);font-style:italic;font-weight:400}
+  .gross-sw{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  .reihe{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
+  .reihe button{border:1px solid var(--li);background:var(--bg);padding:11px 13px;cursor:pointer}
+  .weiss button{font-family:var(--mono);font-size:11px;flex:1}
+  .szenen button{font-size:14px}
+  .leer{padding:40px 0;text-align:center;color:var(--mu)}
+
+  /* Einrichtung */
+  .einr{max-width:420px;margin:12vh auto 0}
+  .einr h1{font-size:32px;font-weight:500;letter-spacing:-.02em;margin-bottom:10px}
+  .einr h1 em{font-family:var(--serif);font-style:italic;font-weight:400}
+  .einr p{color:var(--mu);line-height:1.5;margin-bottom:22px;font-size:15px}
+  .einr label{display:block;margin:14px 0 6px}
+  .einr input{width:100%;font-family:var(--mono);font-size:14px;padding:12px;border:1px solid var(--li);background:var(--fl);color:var(--tx);border-radius:0}
+  .einr .knopf{margin-top:20px;width:100%;padding:14px;background:var(--tx);color:var(--bg);border-color:var(--tx)}
+
+  @media (min-width:760px){
+    body{padding:32px}
+    .tit h1{font-size:30px}
+    .gitter{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .karte{padding:18px;gap:16px}
+    .unten{flex-direction:column;align-items:flex-start;gap:12px}
+    .hinweis-z{text-align:left}
+    .gross{font-size:56px}
+    .detail{grid-template-columns:120px 200px minmax(0,1fr);grid-template-areas:"s r t";gap:32px;padding:22px;margin-top:18px}
+    .saeule{height:260px}
+    .saeule .wert{font-size:30px}
+    .ring{width:200px;height:200px;margin:30px 0 0}
+    .ring::after{inset:34px}.ring .mitte{inset:50px}
+    .text h2{font-size:26px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+"use strict";
+// ---------- Einstellungen (pro Gerät im Browser gespeichert) ----------
+const SPEICHER = "led-app-v1";
+function ladeEinst(){ try{ return JSON.parse(localStorage.getItem(SPEICHER)) || {}; }catch{ return {}; } }
+function speichereEinst(e){ localStorage.setItem(SPEICHER, JSON.stringify(e)); }
+
+// Einrichtungs-Link: …/index.html#w=<Worker-Adresse>&k=<App-Schlüssel>
+(function ausLink(){
+  if (!location.hash || location.hash.length < 4) return;
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (p.get("w") && p.get("k")){
+    speichereEinst({ ...ladeEinst(), worker: p.get("w").replace(/\/+$/,""), schluessel: p.get("k") });
+  }
+  history.replaceState(null, "", location.pathname + location.search);
+})();
+
+// ---------- Zustand ----------
+let G = [];                 // Geräte vom Worker
+let sel = new Set();        // ausgewählte IDs
+let warte = new Map();      // id -> {soll, versuche, bis}
+let meldung = "", fehler = false;
+let ladeZeit = 0;
+
+const WEISS = [["2700 K",2700,"#FFD9A8"],["4000 K",4000,"#FFF4E0"],["6500 K",6500,"#FFFFFF"]];
+const SZENEN = [
+  ["Abend",   {farbe:"#FF8A00", hell:35}],
+  ["Film",    {farbe:"#3D5AFE", hell:15}],
+  ["Hell",    {kelvin:4000, hell:100}],
+  ["Nachtlicht",{farbe:"#FF3B1F", hell:5}],
+];
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const get = id => G.find(g => g.id === id);
+const bedienbar = g => g && g.online && !g.fehler;
+const ausgewaehlt = () => G.filter(g => sel.has(g.id) && bedienbar(g));
+const kelvinHex = k => (WEISS.reduce((a,b)=>Math.abs(b[1]-k)<Math.abs(a[1]-k)?b:a))[2];
+const kann = (g, was) => !g.kann || g.kann[was] !== false;   // ohne Angabe: alles
+const anzeigeFarbe = g => (kann(g, "farbe") && g.farbe) || (g.kelvin ? kelvinHex(g.kelvin) : "#FFF4E0");
+const hellText = f => { const n=parseInt(f.slice(1),16); return ((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>150 ? "#151515" : "#fff"; };
+const glow = g => g.an && bedienbar(g)
+  ? `background:${anzeigeFarbe(g)};opacity:${.25+.75*g.hell/100};box-shadow:0 0 ${6+g.hell/5}px ${anzeigeFarbe(g)}`
+  : "background:var(--aus)";
+const quelleName = q => q === "govee" ? "Govee" : "Smart Life";
+
+// ---------- Worker ----------
+async function api(pfad, body){
+  const e = ladeEinst();
+  const r = await fetch(e.worker + pfad, {
+    method: body ? "POST" : "GET",
+    headers: { "X-App-Schluessel": e.schluessel, ...(body ? { "Content-Type":"application/json" } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+    cache: "no-store",
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.fehler || ("Fehler " + r.status));
+  return j;
+}
+
+async function laden(still){
+  if (!still){ meldung = "lädt …"; fehler = false; zeichne(); }
+  try{
+    const j = await api("/geraete");
+    const neu = j.geraete || [];
+    // Geräte, die gerade schalten, behalten ihre Soll-Werte in der Anzeige
+    G = neu.map(g => warte.has(g.id) ? { ...g, ...warte.get(g.id).soll } : g);
+    if (!sel.size || ![...sel].some(id => get(id))){ const erstes = G.find(bedienbar); sel = new Set(erstes ? [erstes.id] : []); }
+    ladeZeit = Date.now();
+    const fehlerQuellen = G.filter(g => g.id.endsWith(":fehler"));
+    meldung = fehlerQuellen.length ? fehlerQuellen.map(g => quelleName(g.quelle) + ": " + g.fehler).join(" · ") : "";
+    fehler = fehlerQuellen.length > 0;
+    G = G.filter(g => !g.id.endsWith(":fehler"));
+  }catch(e){
+    meldung = e.message === "Kein gültiger App-Schlüssel" ? "App-Schlüssel ungültig, bitte neu einrichten" : "Keine Verbindung: " + e.message;
+    fehler = true;
+  }
+  zeichne();
+}
+
+// Befehl an mehrere Geräte; danach Zustand prüfen und bei Abweichung einmal wiederholen
+async function befehl(geraete, aenderung){
+  for (const g of geraete){
+    Object.assign(g, aenderung);
+    if ("kelvin" in aenderung) g.farbe = null;
+    if ("farbe" in aenderung) g.kelvin = null;
+    warte.set(g.id, { soll: { ...aenderung }, versuche: 1 });
+  }
+  zeichne();
+  await Promise.all(geraete.map(g => senden(g.id, aenderung)));
+  pruefPlan();
+}
+
+// Govee meldet den neuen Zustand erst nach 4–10 s. Darum: nach 6 s und 12 s nachsehen,
+// erst danach einmal neu senden, nach weiteren 10 s endgültig prüfen.
+let pruefTimer = null;
+function pruefPlan(){ clearTimeout(pruefTimer); pruefTimer = setTimeout(() => pruefen(), 6000); }
+
+async function senden(id, aenderung){
+  try{ await api("/schalten", { id, ...aenderung }); }
+  catch(e){ meldung = "Nicht geschaltet: " + e.message; fehler = true; warte.delete(id); zeichne(); }
+}
+
+// Farben gelten als gleich, wenn kein Kanal um mehr als 24 abweicht (Rundung in Strip und Cloud)
+function aehnlich(a, b){
+  const x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16);
+  return [16, 8, 0].every(s => Math.abs(((x >> s) & 255) - ((y >> s) & 255)) <= 24);
+}
+
+function passt(g, soll){
+  if ("an" in soll && g.an !== soll.an) return false;
+  if (soll.an === false || !kann(g, "hell")) return true;   // aus ist aus; Nur-Schalter-Geräte: Rest egal
+  if ("hell" in soll && Math.abs(g.hell - soll.hell) > 3) return false;
+  if (soll.farbe && g.farbe && !aehnlich(g.farbe, soll.farbe)) return false;
+  return true;
+}
+
+async function pruefen(){
+  if (!warte.size) return;
+  let j;
+  try{ j = await api("/geraete"); }catch{ return; }
+  const ist = new Map((j.geraete || []).map(g => [g.id, g]));
+  const nochmal = [];
+  for (const [id, w] of warte){
+    const g = ist.get(id);
+    w.runde = (w.runde || 0) + 1;
+    if (g && passt(g, w.soll)){ warte.delete(id); continue; }
+    if (w.runde === 2 && w.versuche < 2){ w.versuche++; nochmal.push([id, w.soll]); }
+    else if (w.runde >= 4){ warte.delete(id); meldung = (get(id)?.name || id) + ": Befehl nicht bestätigt"; fehler = true; }
+  }
+  for (const [id, soll] of nochmal) await senden(id, soll);
+  G = (j.geraete || []).filter(g => !g.id.endsWith(":fehler")).map(g => warte.has(g.id) ? { ...g, ...warte.get(g.id).soll } : g);
+  zeichne();
+  if (warte.size){ clearTimeout(pruefTimer); pruefTimer = setTimeout(() => pruefen(), 6000); }
+}
+
+// ---------- Anzeige ----------
+function einrichtung(){
+  const e = ladeEinst();
+  document.getElementById("app").innerHTML = `<div class="einr">
+    <span class="k">Einrichtung</span>
+    <h1>Licht, <em>eine</em> App.</h1>
+    <p>Einmalig eintragen. Am einfachsten öffnest du den Einrichtungs-Link, den du bekommen hast. Dann füllt sich das von selbst.</p>
+    <label class="k" for="w">Adresse des Vermittlers</label>
+    <input id="w" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://led-app.….workers.dev" value="${esc(e.worker||"")}">
+    <label class="k" for="s">App-Schlüssel</label>
+    <input id="s" autocapitalize="off" autocomplete="off" spellcheck="false" value="${esc(e.schluessel||"")}">
+    <button class="knopf" data-speichern>Speichern</button>
+  </div>`;
+}
+
+function zeichne(){
+  const e = ladeEinst();
+  if (!e.worker || !e.schluessel){ einrichtung(); return; }
+  const auswahl = ausgewaehlt(); const r = auswahl[0]; const gruppe = auswahl.length > 1;
+  const an = auswahl.some(g => g.an);
+  const sichtbar = G;
+  const anZahl = sichtbar.filter(g => g.an && bedienbar(g)).length;
+
+  let detail = "";
+  const nurSchalter = r && auswahl.every(g => !kann(g, "hell"));
+  if (r && nurSchalter){
+    const wartet = auswahl.some(g => warte.has(g.id));
+    detail = `<div class="detail einfach">
+      <div class="text">
+        <span class="k">${gruppe ? auswahl.length + " Geräte gemeinsam" : esc(quelleName(r.quelle) + " · " + (r.modell||""))}</span>
+        <h2>${gruppe ? "<em>Gruppe</em>" : esc(r.name)}</h2>
+        <div class="gross-sw"><button class="sw ${an?"an":""} ${wartet?"warte":""}" data-swg aria-label="Ein/Aus"></button><span class="k">${wartet ? "schaltet …" : an ? "An" : "Aus"}</span></div>
+        <span class="k">${gruppe ? "Diese Geräte" : "Dieses Gerät"} lässt sich über die Cloud nur ein- und ausschalten.</span>
+      </div>
+    </div>`;
+  } else if (r){
+    const f = anzeigeFarbe(r); const wartet = auswahl.some(g => warte.has(g.id));
+    detail = `<div class="detail">
+      <div class="saeule" data-saeule><div class="fuell" style="height:${an?r.hell:0}%;background:${f}"></div><div class="wert zahl">${an?r.hell:0}</div></div>
+      <div class="ring" data-ring><div class="mitte" style="background:${f};color:${hellText(f)}">${r.farbe ? esc(r.farbe) : (r.kelvin ? r.kelvin+" K" : "")}</div></div>
+      <div class="text">
+        <span class="k">${gruppe ? auswahl.length + " Strips gemeinsam" : esc(quelleName(r.quelle) + " · " + (r.modell||""))}</span>
+        <h2>${gruppe ? "<em>Gruppe</em>" : esc(r.name)}</h2>
+        <div class="gross-sw"><button class="sw ${an?"an":""} ${wartet?"warte":""}" data-swg aria-label="Ein/Aus"></button><span class="k">${wartet ? "schaltet …" : an ? "An" : "Aus"}</span></div>
+        <span class="k">Weißtöne</span>
+        <div class="reihe weiss">${WEISS.map(([t,k]) => `<button data-kelvin="${k}">${t}</button>`).join("")}</div>
+        <span class="k">Stimmungen</span>
+        <div class="reihe szenen">${SZENEN.map(([n],i) => `<button data-szene="${i}">${n}</button>`).join("")}</div>
+      </div>
+    </div>`;
+  }
+
+  document.getElementById("app").innerHTML = `
+    <div class="tit"><h1>Zuhause, <em>beleuchtet</em>.</h1>
+      <div class="re"><span class="k">${anZahl}/${sichtbar.length} an</span><button class="knopf" data-alle>${anZahl ? "Alle aus" : "Alle an"}</button></div></div>
+    <div class="status ${fehler?"fehler":""}" data-status>${esc(meldung)}</div>
+    ${sichtbar.length ? `<div class="gitter">${sichtbar.map(g => {
+      const ok = bedienbar(g); const w = warte.has(g.id);
+      return `<div class="karte ${sel.has(g.id)&&ok?"akt":""} ${ok?"":"offline"}" data-k="${esc(g.id)}">
+        <div class="kz"><button class="pk ${sel.has(g.id)&&ok?"ja":""}" data-pk="${esc(g.id)}" ${ok?"":"disabled"} aria-label="Auswählen">${sel.has(g.id)&&ok?"✓":""}</button><b>${esc(g.name)}</b>
+        <button class="sw ${g.an&&ok?"an":""} ${w?"warte":""}" data-sw="${esc(g.id)}" ${ok?"":"disabled"} aria-label="Ein/Aus"></button></div>
+        <div class="band" style="${glow(g)}"></div>
+        <div class="unten"><div class="gross zahl">${!ok ? "–" : !g.an ? "aus" : kann(g, "hell") ? g.hell + "<span> %</span>" : "an"}</div>
+          <span class="hinweis-z ${ok?"":"warn"}">${!ok ? (g.fehler ? "Fehler" : "offline") : w ? "schaltet …" : esc(quelleName(g.quelle))}</span></div>
+      </div>`; }).join("")}</div>` : `<div class="leer">${fehler ? "" : "Noch keine Strips geladen."}</div>`}
+    ${detail}`;
+}
+
+// ---------- Bedienung ----------
+document.addEventListener("click", ev => {
+  const t = ev.target.closest("[data-speichern],[data-sw],[data-pk],[data-k],[data-alle],[data-swg],[data-kelvin],[data-szene],[data-ring]");
+  if (!t) return;
+  if ("speichern" in t.dataset){
+    const w = document.getElementById("w").value.trim().replace(/\/+$/,""), s = document.getElementById("s").value.trim();
+    if (!/^https?:\/\//.test(w) || s.length < 32){ alert("Adresse muss mit https:// beginnen, Schlüssel ist zu kurz."); return; }
+    speichereEinst({ ...ladeEinst(), worker: w, schluessel: s }); laden(); return;
+  }
+  if (t.dataset.sw){ ev.stopPropagation(); const g = get(t.dataset.sw); if (bedienbar(g)) befehl([g], { an: !g.an }); return; }
+  if (t.dataset.pk){ ev.stopPropagation(); const id = t.dataset.pk; sel.has(id) && sel.size > 1 ? sel.delete(id) : sel.add(id); zeichne(); return; }
+  if (t.dataset.k){ const g = get(t.dataset.k); if (bedienbar(g)){ sel = new Set([g.id]); zeichne(); } return; }
+  if ("alle" in t.dataset){ const ziel = !G.some(g => g.an && bedienbar(g)); befehl(G.filter(bedienbar), { an: ziel }); return; }
+  const auswahl = ausgewaehlt(); if (!auswahl.length) return;
+  if ("swg" in t.dataset){ befehl(auswahl, { an: !auswahl.some(g => g.an) }); return; }
+  if (t.dataset.kelvin){ befehl(auswahl, { an: true, kelvin: +t.dataset.kelvin }); return; }
+  if (t.dataset.szene){ const s = SZENEN[+t.dataset.szene][1]; befehl(auswahl, { an: true, ...s }); return; }
+});
+
+// Ring: Farbe beim Loslassen senden
+document.addEventListener("pointerup", ev => {
+  const ring = ev.target.closest && ev.target.closest("[data-ring]");
+  if (!ring || zieh) return;
+  const b = ring.getBoundingClientRect();
+  const dx = ev.clientX - b.left - b.width/2, dy = ev.clientY - b.top - b.height/2;
+  const abstand = Math.hypot(dx, dy) / (b.width/2);
+  if (abstand < .6 || abstand > 1.05) return;       // nur auf dem Farbring
+  const h = ((Math.atan2(dx, -dy) * 180 / Math.PI) + 360) % 360;
+  befehl(ausgewaehlt(), { an: true, farbe: farbeAusWinkel(h) });
+});
+function farbeAusWinkel(h){ const g = n => { const k = (n + h/30) % 12; return Math.round(255*(.5-.5*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,"0"); }; return ("#"+g(0)+g(8)+g(4)).toUpperCase(); }
+
+// Lichtsäule: beim Ziehen nur anzeigen, beim Loslassen einmal senden
+let zieh = null;
+document.addEventListener("pointerdown", ev => { const s = ev.target.closest("[data-saeule]"); if (!s) return; zieh = { hell: null }; s.setPointerCapture(ev.pointerId); saeule(ev); });
+document.addEventListener("pointermove", ev => { if (zieh) saeule(ev); });
+document.addEventListener("pointerup", () => {
+  if (!zieh) return; const h = zieh.hell; zieh = null;
+  if (h) befehl(ausgewaehlt(), { an: true, hell: h });
+});
+document.addEventListener("pointercancel", () => { zieh = null; zeichne(); });
+function saeule(ev){
+  const s = document.querySelector("[data-saeule]"); if (!s) return;
+  const b = s.getBoundingClientRect();
+  const h = Math.max(1, Math.min(100, Math.round(100 * (b.bottom - ev.clientY) / b.height)));
+  zieh.hell = h;
+  s.querySelector(".fuell").style.height = h + "%";
+  s.querySelector(".wert").textContent = h;
+}
+
+// ---------- Start ----------
+zeichne();
+if (ladeEinst().worker) laden();
+// Nur abfragen, solange die App sichtbar ist (schont das Govee-Tageslimit)
+setInterval(() => { if (document.visibilityState === "visible" && !zieh && !warte.size && ladeEinst().worker) laden(true); }, 30000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && ladeEinst().worker && Date.now() - ladeZeit > 10000) laden(true); });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>

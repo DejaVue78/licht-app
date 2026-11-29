@@ -1,0 +1,6 @@
+name = "led-app"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Zugangsdaten kommen nicht hierher, sondern als geschützte Secrets
+# (lokal aus .dev.vars, bei Cloudflare per „wrangler secret bulk“).

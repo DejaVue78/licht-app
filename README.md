@@ -1,0 +1,26 @@
+# Licht
+
+Eine App für alle LED-Strips zuhause: Govee und Smart Life (Tuya), Ein/Aus, Farbe, Helligkeit, Weißtöne, Stimmungen. Läuft auf dem iPhone über „Zum Home-Bildschirm“, am PC im Browser.
+
+## Aufbau
+
+- `app/`: die App (index.html, sw.js, manifest.json, Icons), liegt auf GitHub Pages
+- `worker/`: Vermittler auf Cloudflare. Er hält die Zugangsdaten und spricht mit der Govee-Cloud und der Tuya-Cloud.
+- `werkzeuge/`: Prüf- und Testskripte (Python)
+- `mockups/`: Entwürfe
+
+Zugangsdaten stehen nur in `worker/.dev.vars` (lokal) und als Secrets beim Worker, nie im Repo.
+
+## Neue Strips
+
+Neue Strips zuerst in der Hersteller-App koppeln (Govee Home bzw. Smart Life). Spätestens nach 10 Minuten erscheinen sie in der App.
+
+## Einrichtung auf einem Handy
+
+Einrichtungs-Link in Safari öffnen: `https://<pages-adresse>/#w=<worker-adresse>&k=<app-schlüssel>`, dann „Teilen“ und „Zum Home-Bildschirm“.
+
+## Besonderheiten (gemessen)
+
+- Govee: zwischen zwei Befehlen an denselben Strip mindestens 2 s Abstand, Einschalten zuletzt senden. H6163 meldet die Helligkeit als 0–254.
+- Smart-Life-Dreamlight-Strips (EL-BSP-001): Farbe und Helligkeit stecken in DP 51 `dreamlight_scene_mode`. Kopf `01 C9 00 64 64 C0 00 00`, Byte 8 ist die Helligkeit (0–100), danach 15 Farben aus Farbton (2 Byte) und Sättigung (1 Byte).
+- Tuya „IoT Core“ ist eine Testphase und muss regelmäßig kostenlos verlängert werden (Cloud, Cloud Services, IoT Core, Extend Trial Period).

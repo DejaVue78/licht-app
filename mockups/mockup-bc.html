@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LED-App · Mockup B mit C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3F2EE; --fl:#FFFFFF; --tx:#151515; --mu:#77756F; --li:#DEDCD5; --li2:#EAE8E2;
+    --ak:#E8590C; --ok:#2F8F4E; --aus:#B8B5AD;
+    --sans:"Archivo",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace; --serif:"Instrument Serif",Georgia,serif;
+  }
+  .dunkel{
+    --bg:#111214; --fl:#1A1B1E; --tx:#ECEAE4; --mu:#8D8A83; --li:#2C2D31; --li2:#232428; --aus:#4A4A4E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);background:#E7E5DF;color:#151515;padding:40px 32px 80px}
+  .kopf{max-width:1440px;margin:0 auto 36px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;border-bottom:1px solid #151515;padding-bottom:16px}
+  .kopf h1{font-weight:500;font-size:40px;letter-spacing:-.02em}
+  .kopf h1 em{font-family:var(--serif);font-weight:400;font-style:italic}
+  .kenn{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#77756F}
+  .hinweis{max-width:1440px;margin:0 auto 40px;font-size:14px;line-height:1.55;color:#4a4944;columns:2 380px;column-gap:40px}
+  .hinweis b{color:#151515;font-weight:600}
+
+  section.mk{max-width:1440px;margin:0 auto 72px}
+  .mk-kopf{display:flex;align-items:baseline;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+  .mk-kopf .bu{font-family:var(--mono);font-size:44px;font-weight:300;line-height:1}
+  .mk-kopf h2{font-size:22px;font-weight:500}
+  .mk-kopf p{color:#77756F;font-size:14px;flex:1;min-width:260px}
+  .modus{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #151515;background:none;padding:8px 12px;cursor:pointer}
+  .buehne{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+  .pc{flex:1 1 820px;max-width:1000px;border:1px solid #151515;background:var(--bg);color:var(--tx);min-height:560px;overflow:hidden}
+  .handy{flex:0 0 375px;width:375px;height:760px;border:1px solid #151515;border-radius:36px;padding:10px;background:#151515}
+  .handy .schirm{width:100%;height:100%;border-radius:28px;overflow:auto;background:var(--bg);color:var(--tx)}
+  .rahmen-tit{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#77756F;margin:0 0 8px 2px}
+
+  /* gemeinsame Teile */
+  .sw{width:46px;height:26px;border-radius:13px;background:var(--aus);position:relative;cursor:pointer;flex:none;transition:background .2s;border:none}
+  .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+  .sw.an{background:var(--ak)}
+  .sw.an::after{transform:translateX(20px)}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+  input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--li)}
+  input[type=range]::-moz-range-track{height:2px;background:var(--li)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--tx);margin-top:-8px;border:3px solid var(--bg)}
+  input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--tx);border:3px solid var(--bg)}
+  .farben{display:flex;gap:8px;flex-wrap:wrap}
+  .fb{width:26px;height:26px;border-radius:50%;border:1px solid var(--li);cursor:pointer;position:relative}
+  .fb.sel{outline:2px solid var(--tx);outline-offset:2px}
+  .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+  .quelle{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--mu);border:1px solid var(--li);padding:2px 6px}
+  .zahl{font-family:var(--mono);font-weight:300;font-variant-numeric:tabular-nums}
+
+
+  /* B mit C */
+  .BC{padding:28px}
+  .BC .tit{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px;gap:12px}
+  .BC .tit h3{font-size:30px;font-weight:500;letter-spacing:-.02em;line-height:1}
+  .BC .tit h3 em{font-family:var(--serif);font-style:italic;font-weight:400}
+  .BC .tit .re{display:flex;align-items:center;gap:14px}
+  .BC .alle{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--li);background:var(--fl);color:var(--tx);padding:8px 12px;cursor:pointer}
+  .BC .gitter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .BC .karte{background:var(--fl);border:1px solid var(--li);padding:18px;display:flex;flex-direction:column;gap:16px;cursor:pointer}
+  .BC .karte.akt{border-color:var(--ak)}
+  .BC .kz{display:flex;align-items:center;gap:10px}
+  .BC .kz b{font-weight:500;font-size:16px;flex:1}
+  .BC .pk{width:18px;height:18px;border:1px solid var(--tx);display:grid;place-items:center;font-size:11px;flex:none;background:transparent;color:var(--bg);cursor:pointer}
+  .BC .pk.ja{background:var(--tx)}
+  .BC .band{height:8px;border-radius:4px;transition:all .3s}
+  .BC .gross{font-size:56px;line-height:1}
+  .BC .gross span{font-size:16px;color:var(--mu)}
+  .BC .unten{display:flex;flex-direction:column;gap:14px}
+  .BC .detail{margin-top:18px;background:var(--fl);border:1px solid var(--li);padding:22px;display:grid;grid-template-columns:120px 200px minmax(0,1fr);gap:32px;align-items:start}
+  .BC .saeule{height:260px;border:1px solid var(--tx);position:relative;cursor:ns-resize;background:var(--bg);touch-action:none}
+  .BC .saeule .fuell{position:absolute;left:0;right:0;bottom:0;transition:background .3s}
+  .BC .saeule .wert{position:absolute;left:0;right:0;top:10px;text-align:center;font-size:30px;mix-blend-mode:difference;color:#fff}
+  .BC .ring{width:200px;height:200px;border-radius:50%;background:conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red);position:relative;cursor:crosshair;margin-top:30px}
+  .BC .ring::after{content:"";position:absolute;inset:34px;border-radius:50%;background:var(--fl)}
+  .BC .ring .mitte{position:absolute;inset:50px;border-radius:50%;z-index:1;display:grid;place-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.08em;pointer-events:none}
+  .BC h4{font-size:26px;font-weight:500;letter-spacing:-.01em;margin:6px 0 16px}
+  .BC h4 em{font-family:var(--serif);font-style:italic;font-weight:400}
+  .BC .gross-sw{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .BC .weiss,.BC .szenen{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 20px}
+  .BC .weiss button,.BC .szenen button{border:1px solid var(--li);background:var(--bg);color:var(--tx);padding:9px 12px;cursor:pointer}
+  .BC .weiss button{font-family:var(--mono);font-size:11px;flex:1}
+  .BC .szenen button{font-family:var(--sans);font-size:13px}
+  .handy .BC{padding:22px 16px}
+  .handy .BC .tit{align-items:center}
+  .handy .BC .tit h3{font-size:22px;white-space:nowrap}
+  .handy .BC .tit .k{display:none}
+  .BC .alle{white-space:nowrap}
+  .handy .BC .gitter{grid-template-columns:minmax(0,1fr);gap:10px}
+  .handy .BC .karte{padding:14px;gap:12px}
+  .handy .BC .unten{flex-direction:row;justify-content:space-between;align-items:baseline}
+  .handy .BC .gross{font-size:38px}
+  .handy .BC .detail{grid-template-columns:92px minmax(0,1fr);grid-template-areas:"s r" "t t";gap:18px;padding:16px}
+  .handy .BC .saeule{grid-area:s;height:190px}
+  .handy .BC .saeule .wert{font-size:22px}
+  .handy .BC .ring{grid-area:r;width:180px;height:180px;margin:5px auto 0}
+  .handy .BC .ring::after{inset:28px}
+  .handy .BC .ring .mitte{inset:42px}
+  .handy .BC .text{grid-area:t}
+  .handy .BC h4{font-size:22px}
+</style>
+</head>
+<body>
+
+<div class="kopf">
+  <h1>Licht, <em>eine</em> App.</h1>
+  <div class="kenn">LED-App · Mockup B mit C · 29.11.2026</div>
+</div>
+<div class="hinweis">
+  <p><b>Aus B:</b> eine Karte je Strip mit Lichtband in echter Farbe und großer Prozentzahl, darunter Farbring und Weißtöne. <b>Aus C:</b> Kästchen zum Anhaken für mehrere Strips auf einmal, die Lichtsäule zum Ziehen, der große Schalter und die Stimmungen.</p>
+  <p><b>Bedienung:</b> Karte antippen wählt nur diesen Strip. Kästchen antippen nimmt ihn zur Auswahl dazu, dann gilt alles darunter für die Gruppe. Später liegt die App wie die Extruder-App auf dem iPhone-Home-Bildschirm. Strip .32 und .98 heißen noch nach ihrer Adresse.</p>
+</div>
+
+<section class="mk">
+  <div class="mk-kopf"><span class="bu">B+C</span><h2>Lichtband mit Regler</h2><p>Übersicht oben, Steuerung unten. Gilt für einen Strip oder für alle angehakten.</p><button class="modus">Dunkel</button></div>
+  <div class="buehne"><div style="flex:1 1 820px;max-width:1000px"><div class="rahmen-tit">PC</div><div class="pc" id="BC-pc"></div></div><div><div class="rahmen-tit">iPhone</div><div class="handy"><div class="schirm" id="BC-hd"></div></div></div></div>
+</section>
+
+<script>
+const S=[
+  {id:"t32",name:"Strip .32",quelle:"Smart Life · 192.168.178.32",an:true,hell:72,farbe:"#FF8A00"},
+  {id:"t98",name:"Strip .98",quelle:"Smart Life · 192.168.178.98",an:true,hell:40,farbe:"#3D5AFE"},
+  {id:"gv",name:"Govee-Strip",quelle:"Govee",an:false,hell:100,farbe:"#FFF4E0"},
+];
+let sel=new Set(["t32"]);
+const get=id=>S.find(s=>s.id===id);
+const glow=s=>s.an?`background:${s.farbe};opacity:${.25+.75*s.hell/100};box-shadow:0 0 ${6+s.hell/5}px ${s.farbe}`:"background:var(--aus)";
+const hellText=f=>{const n=parseInt(f.slice(1),16);return ((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>150?"#151515":"#fff"};
+const ausgewaehlt=()=>S.filter(s=>sel.has(s.id));
+
+function BC(){
+  const auswahl=ausgewaehlt(); const r=auswahl[0]; const an=auswahl.some(s=>s.an); const gruppe=auswahl.length>1;
+  return `<div class="BC">
+  <div class="tit"><h3>Zuhause, <em>beleuchtet</em>.</h3><div class="re"><span class="k">${S.filter(s=>s.an).length}/${S.length} an</span><button class="alle" data-alle>${S.some(s=>s.an)?'Alle aus':'Alle an'}</button></div></div>
+  <div class="gitter">${S.map(s=>`<div class="karte ${sel.has(s.id)?'akt':''}" data-k="${s.id}">
+    <div class="kz"><button class="pk ${sel.has(s.id)?'ja':''}" data-pk="${s.id}">${sel.has(s.id)?'✓':''}</button><b>${s.name}</b><button class="sw ${s.an?'an':''}" data-sw="${s.id}"></button></div>
+    <div class="band" style="${glow(s)}"></div>
+    <div class="unten"><div class="gross zahl">${s.an?s.hell:'aus'}<span>${s.an?' %':''}</span></div><span class="k">${s.quelle}</span></div>
+  </div>`).join("")}</div>
+  <div class="detail">
+    <div class="saeule" data-saeule><div class="fuell" style="height:${an?r.hell:0}%;background:${r.farbe}"></div><div class="wert zahl">${an?r.hell:0}</div></div>
+    <div class="ring" data-ring><div class="mitte" style="background:${r.farbe};color:${hellText(r.farbe)}">${r.farbe.toUpperCase()}</div></div>
+    <div class="text">
+      <span class="k">${gruppe?auswahl.length+' Strips gemeinsam':r.quelle}</span>
+      <h4>${gruppe?'<em>Gruppe</em>':r.name}</h4>
+      <div class="gross-sw"><button class="sw ${an?'an':''}" data-swg></button><span class="k">${an?'An':'Aus'}</span></div>
+      <span class="k">Weißtöne</span>
+      <div class="weiss">${[["2700 K","#FFD9A8"],["4000 K","#FFF4E0"],["6500 K","#FFFFFF"]].map(([t,f])=>`<button data-f="${f}">${t}</button>`).join("")}</div>
+      <span class="k">Stimmungen</span>
+      <div class="szenen">${[["Abend","#FF8A00",35],["Film","#3D5AFE",15],["Hell","#FFFFFF",100],["Nachtlicht","#FF3B1F",5]].map(([n,f,h])=>`<button data-sz="${f},${h}">${n}</button>`).join("")}</div>
+    </div>
+  </div>
+</div>`}
+
+function zeichne(){for(const w of ["BC-pc","BC-hd"])document.getElementById(w).innerHTML=BC();}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-sw],[data-pk],[data-k],[data-alle],[data-swg],[data-f],[data-sz],[data-ring],.modus");if(!t)return;
+  if(t.classList.contains("modus")){const els=["BC-pc","BC-hd"].map(i=>document.getElementById(i));const d=!els[0].classList.contains("dunkel");els.forEach(x=>x.classList.toggle("dunkel",d));t.textContent=d?"Hell":"Dunkel";return;}
+  if(t.dataset.sw){const s=get(t.dataset.sw);s.an=!s.an;}
+  else if(t.dataset.pk){const id=t.dataset.pk;sel.has(id)&&sel.size>1?sel.delete(id):sel.add(id);}
+  else if(t.dataset.k){sel=new Set([t.dataset.k]);}
+  else if("alle" in t.dataset){const z=!S.some(s=>s.an);S.forEach(s=>s.an=z);}
+  else if("swg" in t.dataset){const z=!ausgewaehlt().some(s=>s.an);ausgewaehlt().forEach(s=>s.an=z);}
+  else if(t.dataset.f){ausgewaehlt().forEach(s=>{s.farbe=t.dataset.f;s.an=true});}
+  else if(t.dataset.sz){const [f,h]=t.dataset.sz.split(",");ausgewaehlt().forEach(s=>{s.farbe=f;s.hell=+h;s.an=true});}
+  else if("ring" in t.dataset){const b=t.getBoundingClientRect();const a=Math.atan2(e.clientX-b.left-b.width/2,-(e.clientY-b.top-b.height/2));const f=farbe(((a*180/Math.PI)+360)%360);ausgewaehlt().forEach(s=>{s.farbe=f;s.an=true});}
+  zeichne();
+});
+let zieh=null;
+document.addEventListener("pointerdown",e=>{const s=e.target.closest("[data-saeule]");if(!s)return;zieh=s.closest(".pc,.schirm").id;setz(e);});
+document.addEventListener("pointermove",e=>{if(zieh)setz(e)});
+document.addEventListener("pointerup",()=>zieh=null);
+function setz(e){const s=document.querySelector(`#${zieh} [data-saeule]`);const b=s.getBoundingClientRect();let h=Math.round(100*(b.bottom-e.clientY)/b.height);h=Math.max(1,Math.min(100,h));ausgewaehlt().forEach(x=>{x.hell=h;x.an=true});zeichne();}
+function farbe(h){const g=n=>{const k=(n+h/30)%12;return Math.round(255*(.5-.5*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,"0")};return "#"+g(0)+g(8)+g(4);}
+zeichne();
+</script>
+</body>
+</html>

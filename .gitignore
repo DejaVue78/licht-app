@@ -1,0 +1,6 @@
+# Zugangsdaten nie hochladen
+.dev.vars
+*.vars
+.env*
+node_modules/
+.wrangler/

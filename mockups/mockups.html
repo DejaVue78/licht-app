@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LED-App · drei Mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3F2EE; --fl:#FFFFFF; --tx:#151515; --mu:#77756F; --li:#DEDCD5; --li2:#EAE8E2;
+    --ak:#E8590C; --ok:#2F8F4E; --aus:#B8B5AD;
+    --sans:"Archivo",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace; --serif:"Instrument Serif",Georgia,serif;
+  }
+  .dunkel{
+    --bg:#111214; --fl:#1A1B1E; --tx:#ECEAE4; --mu:#8D8A83; --li:#2C2D31; --li2:#232428; --aus:#4A4A4E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);background:#E7E5DF;color:#151515;padding:40px 32px 80px}
+  .kopf{max-width:1440px;margin:0 auto 36px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;border-bottom:1px solid #151515;padding-bottom:16px}
+  .kopf h1{font-weight:500;font-size:40px;letter-spacing:-.02em}
+  .kopf h1 em{font-family:var(--serif);font-weight:400;font-style:italic}
+  .kenn{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#77756F}
+  .hinweis{max-width:1440px;margin:0 auto 40px;font-size:14px;line-height:1.55;color:#4a4944;columns:2 380px;column-gap:40px}
+  .hinweis b{color:#151515;font-weight:600}
+
+  section.mk{max-width:1440px;margin:0 auto 72px}
+  .mk-kopf{display:flex;align-items:baseline;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+  .mk-kopf .bu{font-family:var(--mono);font-size:44px;font-weight:300;line-height:1}
+  .mk-kopf h2{font-size:22px;font-weight:500}
+  .mk-kopf p{color:#77756F;font-size:14px;flex:1;min-width:260px}
+  .modus{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #151515;background:none;padding:8px 12px;cursor:pointer}
+  .buehne{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+  .pc{flex:1 1 820px;max-width:1000px;border:1px solid #151515;background:var(--bg);color:var(--tx);min-height:560px;overflow:hidden}
+  .handy{flex:0 0 375px;width:375px;height:760px;border:1px solid #151515;border-radius:36px;padding:10px;background:#151515}
+  .handy .schirm{width:100%;height:100%;border-radius:28px;overflow:auto;background:var(--bg);color:var(--tx)}
+  .rahmen-tit{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#77756F;margin:0 0 8px 2px}
+
+  /* gemeinsame Teile */
+  .sw{width:46px;height:26px;border-radius:13px;background:var(--aus);position:relative;cursor:pointer;flex:none;transition:background .2s;border:none}
+  .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+  .sw.an{background:var(--ak)}
+  .sw.an::after{transform:translateX(20px)}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+  input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--li)}
+  input[type=range]::-moz-range-track{height:2px;background:var(--li)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--tx);margin-top:-8px;border:3px solid var(--bg)}
+  input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--tx);border:3px solid var(--bg)}
+  .farben{display:flex;gap:8px;flex-wrap:wrap}
+  .fb{width:26px;height:26px;border-radius:50%;border:1px solid var(--li);cursor:pointer;position:relative}
+  .fb.sel{outline:2px solid var(--tx);outline-offset:2px}
+  .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+  .quelle{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--mu);border:1px solid var(--li);padding:2px 6px}
+  .zahl{font-family:var(--mono);font-weight:300;font-variant-numeric:tabular-nums}
+
+  /* A: Schalttafel */
+  .A .leiste{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--li)}
+  .A .leiste h3{font-size:18px;font-weight:500}
+  .A .leiste h3 em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px}
+  .A .alle{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--li);background:var(--fl);color:var(--tx);padding:8px 12px;cursor:pointer}
+  .A .zeile{display:grid;grid-template-columns:10px 1.3fr 70px 1.6fr 170px auto;gap:20px;align-items:center;padding:18px 24px;border-bottom:1px solid var(--li2);background:var(--fl)}
+  .A .punkt{width:10px;height:10px;border-radius:50%}
+  .A .nm{font-size:15px;font-weight:500}
+  .A .nm small{display:block;margin-top:4px}
+  .A .pz{font-size:30px;text-align:right}
+  .A .pz span{font-size:13px;color:var(--mu)}
+  .A .zeile.aus .pz,.A .zeile.aus .nm{color:var(--mu)}
+  .A .fuss{padding:14px 24px;display:flex;gap:24px}
+  .handy .A .zeile{grid-template-columns:10px 1fr auto;grid-template-areas:"p n s" "r r z" "f f f";row-gap:10px;padding:16px 18px}
+  .handy .A .zeile .punkt{grid-area:p}.handy .A .zeile .nm{grid-area:n}.handy .A .zeile .sw{grid-area:s}
+  .handy .A .zeile .rg{grid-area:r}.handy .A .zeile .pz{grid-area:z;font-size:24px}.handy .A .zeile .farben{grid-area:f}
+  .handy .A .farben{gap:6px;flex-wrap:nowrap}
+  .handy .A .fb{width:24px;height:24px}
+  .handy .A .leiste{padding:22px 18px 14px}
+  .handy .A .fuss{padding:14px 18px;flex-direction:column;gap:6px}
+
+  /* B: Lichtband */
+  .B{padding:28px}
+  .B .tit{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}
+  .B .tit h3{font-size:30px;font-weight:500;letter-spacing:-.02em;line-height:1}
+  .B .tit h3 em{font-family:var(--serif);font-style:italic;font-weight:400}
+  .B .gitter{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .B .karte{background:var(--fl);border:1px solid var(--li);padding:18px;display:flex;flex-direction:column;gap:16px;cursor:pointer}
+  .B .karte.akt{border-color:var(--tx)}
+  .B .band{height:8px;border-radius:4px;transition:all .3s}
+  .B .kz{display:flex;justify-content:space-between;align-items:center}
+  .B .kz b{font-weight:500;font-size:16px}
+  .B .gross{font-size:56px;line-height:1}
+  .B .gross span{font-size:16px;color:var(--mu)}
+  .B .detail{margin-top:18px;background:var(--fl);border:1px solid var(--li);padding:20px;display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center}
+  .B .ring{width:200px;height:200px;border-radius:50%;background:conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red);position:relative;cursor:crosshair}
+  .B .ring::after{content:"";position:absolute;inset:34px;border-radius:50%;background:var(--fl)}
+  .B .ring .mitte{position:absolute;inset:50px;border-radius:50%;z-index:1;display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:#fff;letter-spacing:.08em}
+  .B .weiss{display:flex;gap:8px;margin-top:10px}
+  .B .weiss button{flex:1;font-family:var(--mono);font-size:11px;border:1px solid var(--li);background:var(--bg);color:var(--tx);padding:8px 4px;cursor:pointer}
+  .handy .B{padding:22px 16px}
+  .handy .B .gitter{grid-template-columns:1fr}
+  .handy .B .tit h3{font-size:26px}
+  .handy .B .gross{font-size:44px}
+  .handy .B .detail{grid-template-columns:1fr;justify-items:center}
+  .handy .B .detail .re{width:100%}
+
+  /* C: Ein Regler */
+  .C{display:grid;grid-template-columns:260px 1fr;min-height:560px}
+  .C .seite{border-right:1px solid var(--li);padding:24px 0}
+  .C .seite h3{padding:0 22px 18px;font-size:18px;font-weight:500}
+  .C .seite h3 em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px}
+  .C .eintrag{display:flex;align-items:center;gap:12px;padding:14px 22px;cursor:pointer;border-left:3px solid transparent}
+  .C .eintrag.akt{background:var(--fl);border-left-color:var(--ak)}
+  .C .eintrag .pk{width:14px;height:14px;border:1px solid var(--tx);display:grid;place-items:center;font-size:10px}
+  .C .eintrag .pk.ja{background:var(--tx);color:var(--bg)}
+  .C .eintrag div{flex:1}
+  .C .eintrag b{font-weight:500;font-size:14px;display:block}
+  .C .haupt{padding:28px 36px;display:grid;grid-template-columns:150px 1fr;gap:40px}
+  .C .saeule{height:420px;border:1px solid var(--tx);position:relative;cursor:ns-resize;background:var(--fl);touch-action:none}
+  .C .saeule .fuell{position:absolute;left:0;right:0;bottom:0;transition:background .3s}
+  .C .saeule .wert{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:34px;mix-blend-mode:difference;color:#fff}
+  .C .re h4{font-size:26px;font-weight:500;letter-spacing:-.01em;margin:6px 0 20px}
+  .C .re h4 em{font-family:var(--serif);font-style:italic;font-weight:400}
+  .C .gross-sw{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+  .C .gross-sw .sw{transform:scale(1.25);transform-origin:left}
+  .C .feld{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0 26px}
+  .C .feld .fb{width:auto;height:46px;border-radius:0}
+  .C .szenen{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .C .szenen button{font-family:var(--sans);font-size:13px;border:1px solid var(--li);background:var(--fl);color:var(--tx);padding:9px 14px;cursor:pointer}
+  .handy .C{grid-template-columns:minmax(0,1fr);min-height:auto}
+  .handy .C .seite{border-right:none;border-bottom:1px solid var(--li);padding:20px 0 8px;display:block}
+  .handy .C .liste{display:flex;overflow-x:auto;gap:8px;padding:0 16px 12px}
+  .handy .C .eintrag{border:1px solid var(--li);border-left:1px solid var(--li);padding:10px 12px;flex:none}
+  .handy .C .eintrag.akt{border-color:var(--ak)}
+  .handy .C .seite h3{padding:0 16px 12px}
+  .handy .schirm{overflow-x:hidden}
+  .handy .C .liste{scrollbar-width:none}
+  .handy .C .liste::-webkit-scrollbar{display:none}
+  .handy .C .haupt{grid-template-columns:96px minmax(0,1fr);gap:18px;padding:20px 16px}
+  .handy .C .re{min-width:0}
+  .handy .C .saeule{height:340px}
+  .handy .C .saeule .wert{font-size:22px}
+  .handy .C .feld{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .handy .C .re h4{font-size:20px}
+</style>
+</head>
+<body>
+
+<div class="kopf">
+  <h1>Licht, <em>eine</em> App.</h1>
+  <div class="kenn">LED-App · Mockups · 29.11.2026</div>
+</div>
+<div class="hinweis">
+  <p><b>Im Netz gefunden (Suche heute, nur lesend):</b> zwei Smart-Life-Geräte, <b>192.168.178.32</b> (Tuya 3.3) und <b>192.168.178.98</b> (Tuya 3.4). Govee hat auf die LAN-Suche nicht geantwortet. Er steht deshalb hier als dritter Strip ohne Adresse.</p>
+  <p><b>Namen:</b> Die Geräte melden ihre Namen nicht. Bis du mir sagst, wo welcher Strip hängt, heißen sie nach ihrer Adresse. Alles hier ist anklickbar: Schalter, Dimmer, Farben. Hell/Dunkel stellst du oben rechts je Mockup um.</p>
+</div>
+
+<!-- A -->
+<section class="mk">
+  <div class="mk-kopf"><span class="bu">A</span><h2>Schalttafel</h2><p>Alle Strips als Liste, alles mit einem Blick. Jede Zeile hat Schalter, Dimmer und die Helligkeit als Zahl. Am schnellsten im Alltag.</p><button class="modus" data-z="A">Dunkel</button></div>
+  <div class="buehne"><div style="flex:1 1 820px;max-width:1000px"><div class="rahmen-tit">PC</div><div class="pc" id="A-pc"></div></div><div><div class="rahmen-tit">Handy</div><div class="handy"><div class="schirm" id="A-hd"></div></div></div></div>
+</section>
+
+<!-- B -->
+<section class="mk">
+  <div class="mk-kopf"><span class="bu">B</span><h2>Lichtband</h2><p>Jeder Strip eine Karte, das Band zeigt die echte Farbe und Helligkeit. Antippen öffnet unten den Farbring und die Weißtöne.</p><button class="modus" data-z="B">Dunkel</button></div>
+  <div class="buehne"><div style="flex:1 1 820px;max-width:1000px"><div class="rahmen-tit">PC</div><div class="pc" id="B-pc"></div></div><div><div class="rahmen-tit">Handy</div><div class="handy"><div class="schirm" id="B-hd"></div></div></div></div>
+</section>
+
+<!-- C -->
+<section class="mk">
+  <div class="mk-kopf"><span class="bu">C</span><h2>Ein Regler</h2><p>Links Strips anhaken, auch mehrere auf einmal. Rechts eine große Lichtsäule zum Ziehen, Farbfeld und feste Stimmungen. Wie ein Wandschalter.</p><button class="modus" data-z="C">Dunkel</button></div>
+  <div class="buehne"><div style="flex:1 1 820px;max-width:1000px"><div class="rahmen-tit">PC</div><div class="pc" id="C-pc"></div></div><div><div class="rahmen-tit">Handy</div><div class="handy"><div class="schirm" id="C-hd"></div></div></div></div>
+</section>
+
+<script>
+const FARBEN=["#FF3B1F","#FF8A00","#FFD23F","#3DDC84","#1FB6FF","#3D5AFE","#B04DFF","#FF4FA3","#FFF4E0","#FFFFFF"];
+const S=[
+  {id:"t32",name:"Strip .32",quelle:"Smart Life · 192.168.178.32",an:true,hell:72,farbe:"#FF8A00"},
+  {id:"t98",name:"Strip .98",quelle:"Smart Life · 192.168.178.98",an:true,hell:40,farbe:"#3D5AFE"},
+  {id:"gv",name:"Govee-Strip",quelle:"Govee · noch nicht im Netz",an:false,hell:100,farbe:"#FFF4E0"},
+];
+let bAkt="t32"; let cSel=new Set(["t32"]);
+const fx=(s)=>s.an?s.farbe:"var(--aus)";
+const glow=(s)=>s.an?`background:${s.farbe};opacity:${.25+.75*s.hell/100};box-shadow:0 0 ${6+s.hell/5}px ${s.farbe}`:"background:var(--aus)";
+
+function farben(s,klein){return `<div class="farben">${FARBEN.map(f=>`<span class="fb ${s.farbe===f?'sel':''}" style="background:${f}" data-f="${f}" data-id="${s.id}"></span>`).join("")}</div>`}
+
+function A(){return `<div class="A">
+  <div class="leiste"><h3>Alle <em>Lichter</em></h3><button class="alle" data-alle>${S.some(s=>s.an)?'Alle aus':'Alle an'}</button></div>
+  ${S.map(s=>`<div class="zeile ${s.an?'':'aus'}">
+    <span class="punkt" style="background:${fx(s)}"></span>
+    <div class="nm">${s.name}<small class="k">${s.quelle}</small></div>
+    <div class="pz zahl">${s.an?s.hell:'–'}<span>${s.an?' %':''}</span></div>
+    <input class="rg" type="range" min="1" max="100" value="${s.hell}" data-h="${s.id}">
+    ${farben(s)}
+    <button class="sw ${s.an?'an':''}" data-sw="${s.id}"></button>
+  </div>`).join("")}
+  <div class="fuss"><span class="k">${S.filter(s=>s.an).length} von ${S.length} an</span><span class="k">Direkt im Heimnetz · keine Anmeldung</span></div>
+</div>`}
+
+function B(){const a=S.find(s=>s.id===bAkt);return `<div class="B">
+  <div class="tit"><h3>Zuhause, <em>beleuchtet</em>.</h3><span class="k">${S.filter(s=>s.an).length}/${S.length} an</span></div>
+  <div class="gitter">${S.map(s=>`<div class="karte ${s.id===bAkt?'akt':''}" data-b="${s.id}">
+    <div class="kz"><b>${s.name}</b><button class="sw ${s.an?'an':''}" data-sw="${s.id}"></button></div>
+    <div class="band" style="${glow(s)}"></div>
+    <div class="gross zahl">${s.an?s.hell:'aus'}<span>${s.an?' %':''}</span></div>
+    <span class="k">${s.quelle}</span>
+  </div>`).join("")}</div>
+  <div class="detail">
+    <div class="ring" data-ring="${a.id}"><div class="mitte" style="background:${a.farbe};color:${a.farbe>'#C'?'#151515':'#fff'}">${a.farbe.toUpperCase()}</div></div>
+    <div class="re">
+      <span class="k">${a.name} · Helligkeit</span>
+      <input type="range" min="1" max="100" value="${a.hell}" data-h="${a.id}">
+      <span class="k" style="display:block;margin-top:14px">Weißtöne</span>
+      <div class="weiss">${[["2700 K","#FFD9A8"],["4000 K","#FFF4E0"],["6500 K","#FFFFFF"]].map(([t,f])=>`<button data-f="${f}" data-id="${a.id}">${t}</button>`).join("")}</div>
+      <span class="k" style="display:block;margin:16px 0 8px">Zuletzt</span>${farben(a)}
+    </div>
+  </div>
+</div>`}
+
+function C(){const sel=S.filter(s=>cSel.has(s.id));const r=sel[0]||S[0];const an=sel.some(s=>s.an);
+return `<div class="C">
+  <div class="seite"><h3>Meine <em>Strips</em></h3><div class="liste">${S.map(s=>`<div class="eintrag ${cSel.has(s.id)?'akt':''}" data-c="${s.id}">
+    <span class="pk ${cSel.has(s.id)?'ja':''}">${cSel.has(s.id)?'✓':''}</span>
+    <div><b>${s.name}</b><span class="k">${s.an?s.hell+' %':'aus'}</span></div>
+    <span class="punkt" style="width:9px;height:9px;border-radius:50%;background:${fx(s)}"></span>
+  </div>`).join("")}</div></div>
+  <div class="haupt">
+    <div class="saeule" data-saeule><div class="fuell" style="height:${an?r.hell:0}%;background:${r.farbe}"></div><div class="wert zahl">${an?r.hell:0}</div></div>
+    <div class="re">
+      <span class="k">${sel.length>1?sel.length+' Strips gemeinsam':r.quelle}</span>
+      <h4>${sel.length>1?'<em>Gruppe</em>':r.name}</h4>
+      <div class="gross-sw"><button class="sw ${an?'an':''}" data-swc></button><span class="k">${an?'An':'Aus'}</span></div>
+      <span class="k">Farbe</span>
+      <div class="feld">${FARBEN.slice(0,9).concat(["#FFD9A8","#7A3CFF","#00C2A8"]).map(f=>`<span class="fb ${r.farbe===f?'sel':''}" style="background:${f}" data-fc="${f}"></span>`).join("")}</div>
+      <span class="k">Stimmungen</span>
+      <div class="szenen">${[["Abend","#FF8A00",35],["Film","#3D5AFE",15],["Hell","#FFFFFF",100],["Nachtlicht","#FF3B1F",5]].map(([n,f,h])=>`<button data-sz="${f},${h}">${n}</button>`).join("")}</div>
+    </div>
+  </div>
+</div>`}
+
+const R={A,B,C};
+function zeichne(){for(const z of "ABC"){document.getElementById(z+"-pc").innerHTML=R[z]();document.getElementById(z+"-hd").innerHTML=R[z]();}}
+const get=id=>S.find(s=>s.id===id);
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-sw],[data-alle],[data-f],[data-b],[data-c],[data-swc],[data-fc],[data-sz],[data-ring],.modus");if(!t)return;
+  if(t.classList.contains("modus")){const z=t.dataset.z;const els=[document.getElementById(z+"-pc"),document.getElementById(z+"-hd")];const d=!els[0].classList.contains("dunkel");els.forEach(x=>x.classList.toggle("dunkel",d));t.textContent=d?"Hell":"Dunkel";return;}
+  if(t.dataset.sw){e.stopPropagation();const s=get(t.dataset.sw);s.an=!s.an;}
+  else if("alle" in t.dataset){const z=!S.some(s=>s.an);S.forEach(s=>s.an=z);}
+  else if(t.dataset.f){const s=get(t.dataset.id);s.farbe=t.dataset.f;s.an=true;}
+  else if(t.dataset.ring){const b=t.getBoundingClientRect();const a=Math.atan2(e.clientX-b.left-b.width/2,-(e.clientY-b.top-b.height/2));const h=((a*180/Math.PI)+360)%360;const s=get(t.dataset.ring);s.farbe=hsl(h);s.an=true;}
+  else if(t.dataset.b){bAkt=t.dataset.b;}
+  else if(t.dataset.c){const id=t.dataset.c;cSel.has(id)&&cSel.size>1?cSel.delete(id):cSel.add(id);}
+  else if("swc" in t.dataset){const sel=S.filter(s=>cSel.has(s.id));const z=!sel.some(s=>s.an);sel.forEach(s=>s.an=z);}
+  else if(t.dataset.fc){S.filter(s=>cSel.has(s.id)).forEach(s=>{s.farbe=t.dataset.fc;s.an=true});}
+  else if(t.dataset.sz){const [f,h]=t.dataset.sz.split(",");S.filter(s=>cSel.has(s.id)).forEach(s=>{s.farbe=f;s.hell=+h;s.an=true});}
+  zeichne();
+});
+// Beim Ziehen alle anderen Ansichten neu zeichnen, die eigene erst beim Loslassen
+document.addEventListener("input",e=>{const t=e.target;if(!t.dataset.h)return;const s=get(t.dataset.h);s.hell=+t.value;s.an=true;
+  const eigen=t.closest(".pc,.schirm").id;
+  for(const z of "ABC")for(const w of ["-pc","-hd"]){const id=z+w;if(id!==eigen)document.getElementById(id).innerHTML=R[z]();}
+  const zahl=t.closest(".zeile,.B");const n=zahl&&zahl.querySelector(t.closest(".zeile")?".pz":`.karte[data-b="${s.id}"] .gross`);
+  if(n)n.innerHTML=`${s.hell}<span> %</span>`;});
+document.addEventListener("change",e=>{if(e.target.dataset.h)zeichne();});
+// Lichtsäule ziehen
+let zieh=null;
+document.addEventListener("pointerdown",e=>{const s=e.target.closest("[data-saeule]");if(!s)return;zieh=s.closest(".pc,.schirm").id;setz(e);});
+document.addEventListener("pointermove",e=>{if(zieh)setz(e)});
+document.addEventListener("pointerup",()=>zieh=null);
+function setz(e){const s=document.querySelector(`#${zieh} [data-saeule]`);const b=s.getBoundingClientRect();let h=Math.round(100*(b.bottom-e.clientY)/b.height);h=Math.max(1,Math.min(100,h));
+  S.filter(x=>cSel.has(x.id)).forEach(x=>{x.hell=h;x.an=true});zeichne();}
+function hsl(h){const a=.5;const g=n=>{const k=(n+h/30)%12;return Math.round(255*(.5-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,"0")};return "#"+g(0)+g(8)+g(4);}
+zeichne();
+</script>
+</body>
+</html>
