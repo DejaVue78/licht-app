@@ -1,5 +1,6 @@
 # Zugangsdaten nie hochladen
 .dev.vars
+einrichtung-links.txt
 *.vars
 .env*
 node_modules/
