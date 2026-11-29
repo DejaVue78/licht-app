@@ -17,7 +17,10 @@ Neue Strips zuerst in der Hersteller-App koppeln (Govee Home bzw. Smart Life). S
 
 ## Einrichtung auf einem Handy
 
-Einrichtungs-Link in Safari öffnen: `https://<pages-adresse>/#w=<worker-adresse>&k=<app-schlüssel>`, dann „Teilen“ und „Zum Home-Bildschirm“.
+1. https://dejavue78.github.io/licht-app/app/ in Safari öffnen, dann „Teilen“ und „Zum Home-Bildschirm“.
+2. Die App vom Home-Bildschirm starten und den eigenen Einrichtungs-Link (`…/app/#w=<worker>&k=<schlüssel>`) oder nur den Schlüssel einfügen.
+
+iOS gibt der Home-Bildschirm-App einen eigenen Speicher, eine Einrichtung in Safari kommt dort nicht an.
 
 ## Besonderheiten (gemessen)
 
