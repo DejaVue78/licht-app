@@ -8,7 +8,8 @@ K = lies_vars()["APP_SCHLUESSEL"]
 
 
 def ruf(pfad, schluessel=None, body=None, methode=None, roh=None):
-    kopf = {"Content-Type": "application/json"}
+    # Cloudflare blockt die Standardkennung „Python-urllib“ mit 403
+    kopf = {"Content-Type": "application/json", "User-Agent": "licht-app-test/1.0"}
     if schluessel is not None:
         kopf["X-App-Schluessel"] = schluessel
     daten = roh if roh is not None else (json.dumps(body).encode() if body is not None else None)
