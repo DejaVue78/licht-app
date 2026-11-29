@@ -4,7 +4,7 @@ import json, sys, time, urllib.request
 from govee_test import lies_vars
 
 W = "http://127.0.0.1:8787"
-K = lies_vars()["APP_SCHLUESSEL"]
+K = lies_vars()["APP_SCHLUESSEL"].split(",")[0].strip()  # mehrere Zugänge durch Komma getrennt
 
 
 def ruf(pfad, body=None):

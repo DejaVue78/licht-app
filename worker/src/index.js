@@ -219,6 +219,9 @@ async function tuyaGeraete(env) {
   }
   return Promise.all(tuyaListe.daten.map(async d => {
     const basis = { id: `tuya:${d.id}`, quelle: "tuya", name: d.customName || d.name || d.id, modell: d.productName || d.category };
+    // Offline-Geräte nicht abfragen: jeder Aufruf zählt gegen das Tuya-Freikontingent.
+    // Der Online-Stand kommt aus der Geräteliste (bis zu 10 Minuten alt).
+    if (d.isOnline === false) return { ...basis, online: false, an: false, hell: 1, farbe: null, kelvin: null };
     try {
       const w = await tuyaWerte(env, d.id);
       return { ...basis, online: d.isOnline !== false, ...tuyaLesen(w) };

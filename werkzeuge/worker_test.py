@@ -4,7 +4,7 @@ import json, sys, urllib.request, urllib.error
 from govee_test import lies_vars
 
 W = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8787"
-K = lies_vars()["APP_SCHLUESSEL"]
+K = lies_vars()["APP_SCHLUESSEL"].split(",")[0].strip()  # mehrere Zugänge durch Komma getrennt
 
 
 def ruf(pfad, schluessel=None, body=None, methode=None, roh=None):

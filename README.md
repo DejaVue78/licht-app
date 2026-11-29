@@ -23,4 +23,5 @@ Einrichtungs-Link in Safari öffnen: `https://<pages-adresse>/#w=<worker-adresse
 
 - Govee: zwischen zwei Befehlen an denselben Strip mindestens 2 s Abstand, Einschalten zuletzt senden. H6163 meldet die Helligkeit als 0–254.
 - Smart-Life-Dreamlight-Strips (EL-BSP-001): Farbe und Helligkeit stecken in DP 51 `dreamlight_scene_mode`. Kopf `01 C9 00 64 64 C0 00 00`, Byte 8 ist die Helligkeit (0–100), danach 15 Farben aus Farbton (2 Byte) und Sättigung (1 Byte).
-- Tuya „IoT Core“ ist eine Testphase und muss regelmäßig kostenlos verlängert werden (Cloud, Cloud Services, IoT Core, Extend Trial Period).
+- Tuya „IoT Core“ ist eine Testphase und muss regelmäßig kostenlos verlängert werden (Cloud, Cloud Services, IoT Core, Extend Trial Period). Aktuell verlängert bis **29.06.2027**, also Anfang Juni 2027 erneut beantragen.
+- Tuya-API-Aufrufe zählen gegen das Freikontingent „Cloud Develop Base Resource Trial“ (0,2 USD je Monat). Verbrauch unter IoT Core > My Subscriptions im Blick behalten.
