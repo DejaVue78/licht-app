@@ -24,4 +24,8 @@ Einrichtungs-Link in Safari öffnen: `https://<pages-adresse>/#w=<worker-adresse
 - Govee: zwischen zwei Befehlen an denselben Strip mindestens 2 s Abstand, Einschalten zuletzt senden. H6163 meldet die Helligkeit als 0–254.
 - Smart-Life-Dreamlight-Strips (EL-BSP-001): Farbe und Helligkeit stecken in DP 51 `dreamlight_scene_mode`. Kopf `01 C9 00 64 64 C0 00 00`, Byte 8 ist die Helligkeit (0–100), danach 15 Farben aus Farbton (2 Byte) und Sättigung (1 Byte).
 - Tuya „IoT Core“ ist eine Testphase und muss regelmäßig kostenlos verlängert werden (Cloud, Cloud Services, IoT Core, Extend Trial Period). Aktuell verlängert bis **29.06.2027**, also Anfang Juni 2027 erneut beantragen.
-- Tuya-API-Aufrufe zählen gegen das Freikontingent „Cloud Develop Base Resource Trial“ (0,2 USD je Monat). Verbrauch unter IoT Core > My Subscriptions im Blick behalten.
+- Tuya-API-Aufrufe zählen gegen das Freikontingent „Cloud Develop Base Resource Trial“ (laut Tuya rund 26.000 Aufrufe im Monat). Die App fragt deshalb nur alle 2 Minuten und nur bei sichtbarer App ab, Offline-Geräte gar nicht. Verbrauch unter IoT Core > My Subscriptions im Blick behalten.
+
+## Kosten
+
+Alles läuft kostenlos, solange nirgends eine Zahlungsart hinterlegt und kein Paket gekauft wird. Ist ein Kontingent aufgebraucht, hört der Dienst bis zum Monats- bzw. Tageswechsel auf zu antworten, es wird nichts berechnet: Cloudflare Workers Free (100.000 Anfragen am Tag), GitHub Pages (öffentliches Repo), Govee-API (kostenlos, 10.000 Anfragen am Tag), Tuya IoT Core (Testphase).

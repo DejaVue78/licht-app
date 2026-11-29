@@ -369,7 +369,9 @@ function saeule(ev){
 zeichne();
 if (ladeEinst().worker) laden();
 // Nur abfragen, solange die App sichtbar ist (schont das Govee-Tageslimit)
-setInterval(() => { if (document.visibilityState === "visible" && !zieh && !warte.size && ladeEinst().worker) laden(true); }, 30000);
+// Alle 2 Minuten, nur bei sichtbarer App: Tuya erlaubt kostenlos rund 26.000 Aufrufe im Monat,
+// jede Abfrage kostet einen Aufruf je Smart-Life-Gerät. Beim Öffnen und nach jedem Schalten wird sofort geladen.
+setInterval(() => { if (document.visibilityState === "visible" && !zieh && !warte.size && ladeEinst().worker) laden(true); }, 120000);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && ladeEinst().worker && Date.now() - ladeZeit > 10000) laden(true); });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
